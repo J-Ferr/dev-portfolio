@@ -2,8 +2,63 @@ import './About.css';
 import { useEffect, useRef, useState } from 'react';
 import { Code2, Lightbulb, Users, BookOpen, Palette } from 'lucide-react';
 
+/*circuit layout function */
+function getAboutWavePath(section, bio, card) {
+    const sectionRect = section.getBoundingClientRect();
+    const bioRect = bio.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+
+    const width = sectionRect.width;
+    const height = sectionRect.height;
+    const bioTop = bioRect.top - sectionRect.top;
+    const bioBottom = bioRect.bottom - sectionRect.top;
+    const bioLeft = bioRect.left - sectionRect.left;
+    const cardTop = cardRect.top - sectionRect.top;
+    const cardRight = cardRect.right - sectionRect.left;
+    const cardBottom = cardRect.bottom - sectionRect.top;
+    const stacked = cardTop >= bioBottom;
+
+    if (stacked) {
+        const left = Math.max(8, bioLeft - 13);
+        const right = Math.min(width - 8, cardRight + 12);
+        const gapY = (bioBottom + cardTop) / 2;
+        const topTurn = Math.max(18, bioTop - 24);
+
+        return `
+            M ${width * 0.54} -12
+            C ${width * 0.52} ${topTurn - 4}, ${left} 5, ${left} ${topTurn}
+            V ${gapY - 20}
+            Q ${left} ${gapY}, ${left + 24} ${gapY}
+            H ${right - 24}
+            Q ${right} ${gapY}, ${right} ${gapY + 24}
+            V ${height + 12}
+        `;
+    }
+
+    const highY = Math.max(18, Math.min(bioTop, cardTop) - 34);
+    const right = Math.min(width - 12, cardRight + 18);
+    const bendY = Math.max(highY + 30, cardTop + 30);
+
+    return `
+        M -12 -16
+        C ${width * 0.09} ${highY}, ${width * 0.18} ${highY + 12}, ${width * 0.28} ${highY + 12}
+        S ${width * 0.58} ${highY - 14}, ${right - 105} ${highY}
+        C ${right - 42} ${highY}, ${right} ${bendY - 42}, ${right} ${bendY}
+        C ${right} ${cardBottom - 40}, ${right + 8} ${cardBottom + 22}, ${width + 18} ${height - 14}
+    `;
+}
+
+const aboutStrands = [
+    { name: 'main', offset: 0, delay: 0 },
+    { name: 'inner', offset: -10, delay: 180 },
+    { name: 'outer', offset: 10, delay: 360 },
+];
+
 function About({ waveReplay }) {
     const aboutRef = useRef(null);
+    const bioRef = useRef(null);
+    const strengthsRef = useRef(null);
+    const [wavePath, setWavePath] = useState('');
     const [showAboutWaves, setShowAboutWaves] = useState(false);
 
     useEffect(() => {
@@ -16,38 +71,49 @@ function About({ waveReplay }) {
         return () => observer.disconnect();
     }, []);
 
+    useEffect(() => {
+        const section = aboutRef.current;
+        const bio = bioRef.current;
+        const card = strengthsRef.current;
+        if (!section || !bio || !card) return;
+
+        function updateWavePath() {
+            setWavePath(getAboutWavePath(section, bio, card));
+        }
+
+        const observer = new ResizeObserver(updateWavePath);
+        observer.observe(section);
+        observer.observe(bio);
+        observer.observe(card);
+        updateWavePath();
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <section
             ref={aboutRef}
             id="about"
             className={`about${showAboutWaves ? ' about-waves-visible' : ''}`}
         >
-            <svg
-                key={waveReplay}
-                className="about-wave"
-                viewBox="0 0 1440 500"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-            >
-                {[
-                    'translate(0 0)',
-                    'translate(19 -13) rotate(-4 850 55)',
-                    'translate(42 -24) rotate(-9 850 55)',
-                    'translate(68 -36) rotate(-15 850 55)',
-                ].map((transform, index) => (
-                    <path
-                        key={transform}
-                        pathLength="1"
-                        transform={transform}
-                        d="M 90 -295 C 96 -195, 110 -117, 130 -36 C 150 45, 275 122, 388 98 S 590 23, 750 40 C 874 40, 955 74, 1018 212 S 1084 440, 1190 530 S 1360 660, 1490 720"
-                        style={{ '--wave-delay': `${index * 200}ms` }}
-                    />
-                ))}
-            </svg>
+            {wavePath && (
+                <svg key={waveReplay} className="about-wave" aria-hidden="true">
+                    {aboutStrands.map(({ name, offset, delay }) => (
+                        <g
+                            key={name}
+                            className={`about-wave-strand about-wave-strand-${name}`}
+                            style={{ '--wave-delay': `${delay}ms`, '--wave-offset': `${offset}px` }}
+                        >
+                            <path className="about-wave-trace" pathLength="1" d={wavePath} />
+                            <path className="about-wave-pulse" pathLength="1" d={wavePath} />
+                        </g>
+                    ))}
+                </svg>
+            )}
 
             <div className="about-container">
 
-                <div className="about-text">
+                <div className="about-text" ref={bioRef}>
                     <span className="about-label">GET TO KNOW ME</span>
 
                     <h2>Building with purpose. Creating with curiosity.</h2>
@@ -73,7 +139,7 @@ function About({ waveReplay }) {
                     </p>
                 </div>
 
-                <div className="about-strengths">
+                <div className="about-strengths" ref={strengthsRef}>
                     <h3>What I bring</h3>
 
                     <div className="strength-item">
