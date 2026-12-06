@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard';
 import moodReflectionImage from '../assets/projects/mood-reflection.png';
 import taskManagerImage from '../assets/projects/task-manager.png';
 import ecomApiImage from '../assets/projects/e-comm.png';
-
+import WorkCircuit from './workCircuit';
 
 function Projects({ waveReplay }) {
     const projectsGridRef = useRef(null);
@@ -22,28 +22,10 @@ function Projects({ waveReplay }) {
 
     return (
         <section className="projects" id="work">
-            <div className={`projects-wave-layer${showWorkWave ? " is-in-view" : ""}`}>
-              <div key={waveReplay} className="projects-wave" aria-hidden="true">
-                <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
-                    {[0, -12, 12, -24, 24, -36].map((offset, index) => (
-                        <path
-                            key={offset}
-                            className={index === 0 ? "projects-wave-main" : "projects-wave-echo"}
-                            d="M -40 300 C 160 345, 260 320, 440 250 S 720 160, 860 155 S 1090 55, 1240 42"
-                            transform={`translate(0 ${offset})`}
-                            pathLength="1"
-                            style={{
-                              "--wave-delay": `${index * 110}ms`,
-                              "--wave-phase": `${index * -0.65}s`,
-                            }}
-                        />
-                        ))}
-                </svg>
-              </div>
-            </div>
+            
             
             <h2>Selected Work</h2>
-            
+            <WorkCircuit key={`desktop-${waveReplay}`} />
 
             <div className="projects-grid" ref={projectsGridRef}>
                 <ProjectCard
@@ -58,6 +40,7 @@ function Projects({ waveReplay }) {
                     liveUrl="https://mood-reflection-frontend.onrender.com"
                     githubUrl="https://github.com/J-Ferr/mood-reflection-app"
                 />
+                <WorkCircuit key={`mobile-first-${waveReplay}`} compact />
 
                 <ProjectCard
                     title="Task Manager App"
@@ -69,6 +52,7 @@ function Projects({ waveReplay }) {
                     imageAlt="Illustration representing a task management dashboard with tasks, priorities, and progress tracking"
                     githubUrl="https://github.com/J-Ferr/task-manager-app"
                 />
+                <WorkCircuit key={`mobile-second-${waveReplay}`} compact flip />
 
                 <ProjectCard
                     title="E-Commerce Backend API"
