@@ -1,6 +1,6 @@
 import './About.css';
 import { useEffect, useRef, useState } from 'react';
-import { Code2, Lightbulb, Users, BookOpen, Palette } from 'lucide-react';
+import { Code2, Users, BookOpen, Palette } from 'lucide-react';
 
 /*circuit layout function */
 function getAboutWavePath(section, bio, card) {
@@ -126,9 +126,9 @@ function About({ waveReplay }) {
 
                     <p>
                         With a background in retail leadership, I've developed strong skills in
-                        collaboration, adaptability, and find solutions in fast-paced environments.
+                        collaboration, adaptability, and problem-solving in fast-paced environments.
                         I've carried those experiences into software development, where I continue to
-                        learn and build full-stack applications using React, JavaScript,Node.js, Express,
+                        learn and build full-stack applications using React, JavaScript, Node.js, Express,
                         and PostgreSQL.
                     </p>
 

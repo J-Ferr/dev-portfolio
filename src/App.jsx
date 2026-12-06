@@ -1,5 +1,5 @@
 import './App.css';
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import CodeWave from './components/CodeWave';
 import Projects from './components/Projects';
 import About from './components/About';

@@ -13,7 +13,7 @@ const skillCategories = [
     title: "Backend",
     icon: <Server />,
     featuredSkill: "PostgreSQL",
-    skills: ["Node.js", "Python", "Express", "PostgreSQL", "Rest APIs"]
+    skills: ["Node.js", "Python", "Express", "PostgreSQL", "REST APIs"]
   },
   {
     title: "Tools & Workflow",

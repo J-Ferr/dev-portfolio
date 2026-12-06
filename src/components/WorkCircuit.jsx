@@ -37,14 +37,13 @@ const pixelScatter = [
 
 export default function WorkCircuit({ compact = false, flip = false }) {
     const circuitRef = useRef(null);
-    const [isVisible, setIsVisible] = useState(false);
+    const [isVisible, setIsVisible] = useState(() => typeof IntersectionObserver === "undefined");
     const { viewBox, origin, branches } = compact ? mobile : desktop;
 
     useEffect(() => {
         const circuit = circuitRef.current;
 
         if (typeof IntersectionObserver === "undefined") {
-            setIsVisible(true);
             return;
         }
 
