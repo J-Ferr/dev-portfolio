@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard';
 import moodReflectionImage from '../assets/projects/mood-reflection.png';
 import taskManagerImage from '../assets/projects/task-manager.png';
 import ecomApiImage from '../assets/projects/e-comm.png';
-import WorkCircuit from './workCircuit';
+import WorkCircuit from './WorkCircuit';
 
 function Projects({ waveReplay }) {
     const projectsGridRef = useRef(null);
