@@ -19,8 +19,8 @@ function getAboutWavePath(section, bio, card) {
     const stacked = cardTop >= bioBottom;
 
     if (stacked) {
-        const left = Math.max(8, bioLeft - 13);
-        const right = Math.min(width - 8, cardRight + 12);
+        const left = bioLeft / 2;
+        const right = (cardRight + width) / 2;
         const gapY = (bioBottom + cardTop) / 2;
         const topTurn = Math.max(18, bioTop - 24);
 
@@ -106,6 +106,7 @@ function About({ waveReplay }) {
                         >
                             <path className="about-wave-trace" pathLength="1" d={wavePath} />
                             <path className="about-wave-pulse" pathLength="1" d={wavePath} />
+                            <path className="about-wave-pulse about-wave-pulse--second" pathLength="1" d={wavePath} />
                         </g>
                     ))}
                 </svg>

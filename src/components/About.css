@@ -67,12 +67,12 @@
 
 @media (max-width: 768px) {
   .about {
-    padding: 60px 6%;
+    padding: 72px clamp(32px, 11vw, 48px) 60px;;
   }
 
   .about-container {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
   }
 
   .about-text h2 {
@@ -139,6 +139,10 @@
         animation: about-pulse-travel 5.6s linear
             calc(1.1s + var(--wave-delay)) infinite;
     }
+
+    .about-waves-visible .about-wave-pulse--second {
+    animation-delay: calc(1.1s + var(--wave-delay) + 2s);
+}
 }
 
 @keyframes about-trace-draw {
@@ -167,8 +171,8 @@
 @media (max-width: 768px) {
     .about-wave-strand {
         transform: translate(
-            calc(var(--wave-offset) * 0.6),
-            calc(var(--wave-offset) * 0.6)
+            calc(var(--wave-offset) * 0.9),
+            calc(var(--wave-offset) * 0.9)
         );
     }
 }
