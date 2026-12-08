@@ -6,10 +6,54 @@
     text-align: center;
 }
 
-.projects h2 {
-    color:  #f4f7f5;
-    font-size: 2.5rem;
-    margin: 0;
+.projects-heading {
+  position: relative;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 32px 36px 24px;
+}
+
+.projects-heading h2 {
+  color: #f4f7f5;
+  font-size: clamp(1.5rem, 8.5vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.projects-heading-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.projects-heading-circuit path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.projects-heading-trace {
+  stroke: #518dff;
+  stroke-width: 1.5;
+  opacity: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
+.projects-heading-signal {
+  stroke: #8bc7ff;
+  stroke-width: 2;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects-heading-signal {
+    stroke-dasharray: 0.09 1.1;
+    filter: drop-shadow(0 0 4px #357cff);
+    animation: work-circuit-repeat 2s linear var(--heading-signal-delay) infinite;
+  }
 }
 
 .projects p {
@@ -63,10 +107,11 @@
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
+    margin-top: 12px;
   }
 
   .projects {
-    padding: 60px 6%;
+    padding: 18px 6% 60px;
   }
 }
 
@@ -299,7 +344,7 @@
 /* Responsive adjustments for project cards and links */
 @media (max-width: 768px) {
     .project-image {
-        height: clamp(112px, 32vw, 144px);
+        height: clamp(104px, 29vw, 132px);
     }
 
     .project-content {
@@ -322,4 +367,32 @@
         box-sizing: border-box;
         min-height: 44px;
     }
+}
+/* Responsive adjustments for project cards and links */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .projects-heading-circuit:not(.is-visible) {
+    visibility: hidden;
+  }
+
+  .projects-heading-circuit .projects-heading-signal {
+    animation: none;
+  }
+
+  .projects-heading-circuit.is-visible .projects-heading-trace {
+    stroke-dasharray: 1 1;
+    animation: work-circuit-draw var(--trace-duration) linear
+      var(--heading-signal-delay) both;
+  }
+
+  .projects-heading-circuit.is-visible .projects-heading-signal {
+    animation:
+      work-circuit-travel var(--trace-duration) linear
+        var(--heading-signal-delay) backwards,
+      work-circuit-repeat 2s linear
+        calc(var(--heading-signal-delay) + 2s) infinite;
+  }
+
+  .projects-heading-circuit.is-visible g .work-circuit__tip {
+    animation: work-circuit-tip 500ms ease-out var(--tip-delay) both;
+  }
 }
