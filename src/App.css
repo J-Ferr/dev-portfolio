@@ -44,45 +44,74 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #e3ffed;
-  border-bottom: 1px solid #d3dfdc;
+  background-color: #00111c;
+  border-bottom: 1px solid #274555;
 }
 
 .hero-nav {
   display: flex;
-  justify-content: flex-end;
-  gap: clamp(12px, 4vw, 24px);
-  padding: 4px 8%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 4px clamp(16px, 4vw, 36px);
+}
+
+.hero-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 2vw, 24px);
 }
 
 .hero-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
-  color: #00111c;
+  padding-inline: 6px;
+  color: #e8f0f4;
+  font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-.hero-nav a:hover,
-.hero-nav a:focus-visible {
-  color: #034748;
-  text-decoration: none;
+.hero-nav-brand img {
+  display: block;
+}
+
+.hero-nav a::after {
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  left: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #78b7ff;
+  content: '';
+  transform: scaleX(0);
+}
+
+.hero-nav a:is(:hover, [aria-current="location"]) {
+  color: #fff;
+}
+
+.hero-nav a:is(:hover, :focus-visible, [aria-current="location"])::after {
+  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-nav a {
-    transition: transform 180ms ease-out, color 180ms ease-out;
-  }
-
-  .hero-nav a:hover {
-    transform: scale(1.08);
+  .hero-nav a::after {
+    transition: transform 180ms ease-out;
   }
 }
 
 .hero-nav a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline: 2px solid #78b7ff;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 #home, 
