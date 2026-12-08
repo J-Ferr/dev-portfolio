@@ -1,34 +1,92 @@
-.code-canvas {
-    display:block;
-    width: 100%;
-    height: 100%;
-}
-
-
 .code-wave {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.code-wave code {
-    display: inline-block;
-    color: #526a94;
-    font-family: monospace;
-    animation: floatCode 1s ease-in-out infinite;
+.code-wave__rail,
+.code-wave__light {
+  fill: none;
+  stroke: var(--trail-color);
+  stroke-linecap: round;
 }
 
-@keyframes floatCode {
-    0% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
+.code-wave__rail {
+  vector-effect: non-scaling-stroke;
+  opacity: 0.68;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 2px var(--trail-color));
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .code-wave code {
-        animation: none;
-    }
+.code-wave__fine .code-wave__rail {
+  opacity: 0.42;
+  stroke-width: 1;
+  filter: none;
+}
+
+.code-wave__light {
+  display: none;
+  stroke-width: 2.25;
+  filter: drop-shadow(0 0 4px var(--trail-color));
+}
+
+.code-wave__code {
+  fill: #529b9c;
+  font: 14px monospace;
+  text-anchor: middle;
+  opacity: 0.22;
+}
+
+@media (max-width: 768px) {
+  .code-wave__fine,
+  .code-wave__code > g:nth-child(even) {
+    display: none;
+  }
+
+  .code-wave__code {
+    font-size: 24px;
+  }
+
+  .code-wave__light {
+    stroke-width: 3.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .code-wave__rail {
+    animation: code-wave-draw 1.45s ease-out var(--trail-delay) both;
+  }
+
+  .code-wave__light {
+    display: block;
+    stroke-dasharray: 0.035 1.1;
+    animation: code-wave-fall var(--trail-duration) linear var(--trail-delay) infinite both;
+  }
+
+  .code-wave__code > g {
+    animation: code-wave-code 14s linear var(--code-delay) infinite;
+  }
+
+  .code-wave__code {
+    animation: code-wave-code-in 700ms ease-out 200ms both;
+  }
+}
+
+@keyframes code-wave-draw {
+  from { clip-path: inset(0 0 94% 0) view-box; }
+  to { clip-path: inset(0) view-box; }
+}
+
+@keyframes code-wave-fall {
+  0% { stroke-dashoffset: -0.035; opacity: 0; }
+  4%, 72% { opacity: 0.95; }
+  88%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes code-wave-code {
+  to { transform: translateY(276px); }
+}
+
+@keyframes code-wave-code-in {
+  from { opacity: 0; }
 }

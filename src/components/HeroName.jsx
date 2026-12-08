@@ -54,20 +54,24 @@ const words = [
 export default function HeroName() {
   return (
     <h1 className="hero-name" aria-label="Jose Armando Arellano Ferrara">
-      {words.map(({ viewBox, width, paths }, index) => (
-        <svg
-          key={index}
-          viewBox={viewBox}
-          aria-hidden="true"
-          style={{
-            width: `${(width / 60) * 0.74}em`,
-            '--word-delay': `${index * 95}ms`,
-          }}
-        >
-          {paths.map((outline, letterIndex) => (
-            <path key={letterIndex} d={outline} pathLength="1" />
+      {[words.slice(0, 2), words.slice(2)].map((line, lineIndex) => (
+        <span key={lineIndex}>
+          {line.map(({ viewBox, width, paths }, index) => (
+            <svg
+              key={viewBox}
+              viewBox={viewBox}
+              aria-hidden="true"
+              style={{
+                width: `${(width / 60) * 0.74}em`,
+                '--word-delay': `${(lineIndex * 2 + index) * 95}ms`,
+              }}
+            >
+              {paths.map((outline, letterIndex) => (
+                <path key={letterIndex} d={outline} pathLength="1" />
+              ))}
+            </svg>
           ))}
-        </svg>
+        </span>
       ))}
     </h1>
   );
