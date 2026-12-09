@@ -40,6 +40,23 @@
   letter-spacing: 4px;
 }
 
+.hero-role {
+  margin: 24px 0 0;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: #78b7ff;
+}
+
+.hero-description {
+  max-width: 540px;
+  margin: 12px auto 0;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #b4c5d1;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -153,6 +170,14 @@
     stroke-width: 1.5;
     stroke-dasharray: 1;
     animation: hero-name-trace 560ms ease-in-out calc(1100ms + var(--word-delay)) both;
+  }
+
+  .hero-role {
+    animation: hero-intro-in 500ms ease-out 2000ms both;
+  }
+
+  .hero-description {
+    animation: hero-intro-in 500ms ease-out 2250ms both;
   }
 }
 

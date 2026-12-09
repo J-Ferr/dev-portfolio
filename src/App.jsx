@@ -97,6 +97,12 @@ function App() {
           <div className="hero-text" key={`hero-text-${heroReplay}`}>
             <p className="hero-greeting">HELLO, I'M</p>
             <HeroName />
+
+            <h2 className="hero-role">Full Stack Developer</h2>
+
+            <p className="hero-description">
+              Creating with purpose. Building with curiosity.
+            </p>
           </div>
         
           <div className="hero" key={`hero-wave-${heroReplay}`}>
